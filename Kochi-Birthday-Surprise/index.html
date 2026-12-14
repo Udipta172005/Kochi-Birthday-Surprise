@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kochi's 20th Birthday 💜</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<!-- ONE HIDDEN CONTINUOUS BACKGROUND SONG -->
+<iframe
+    id="soundcloudPlayer1"
+    title="Background birthday music"
+    aria-hidden="true"
+    tabindex="-1"
+    width="1"
+    height="1"
+    style="position:fixed; left:-100px; bottom:0; width:1px; height:1px; opacity:0; pointer-events:none; border:0;"
+    allow="autoplay; encrypted-media"
+    src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A217209712&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false">
+</iframe>
+ 
+
+<!-- SLIDE 1: MAGICAL GIFT BOX -->
+<section class="slide active" id="slide1">
+
+    <div class="sparkles">✨ 💜 ✨</div>
+
+    <h1 class="welcome">A Magical Surprise Awaits...</h1>
+
+    <div class="gift-container" id="gift" onclick="openGift()">
+        <div class="princess">👸🏻</div>
+        <div class="gift-lid">🎀</div>
+        <div class="gift-box"></div>
+    </div>
+
+    <h2 class="start-text" id="startText">
+        Click here to start your 20's journey, Kochi 💜
+    </h2>
+
+    <button class="main-btn" onclick="nextSlide(2)">
+        START THE JOURNEY ✨
+    </button>
+
+</section>
+
+
+<!-- SLIDE 2: BIRTHDAY CELEBRATION -->
+<section class="slide" id="slide2">
+
+    <div id="confetti"></div>
+
+    <div class="celebration-content">
+
+        <p class="small-heading">Today is all about you!</p>
+
+        <h1 class="birthday-title">HAPPY BIRTHDAY</h1>
+
+        <h2 class="princess-title">LITTLE PRINCESS 👑</h2>
+
+        <div class="blossom">🌸</div>
+
+        <p class="birthday-message">
+            Welcome to your beautiful twenties, Kochi!
+        </p>
+
+        <button class="main-btn" onclick="nextSlide(3)">
+            A LETTER FOR YOU 💌
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- SLIDE 3: HEARTFELT LETTER -->
+<section class="slide" id="slide3">
+
+    <h1 class="letter-heading">A Little Letter For You 💌</h1>
+
+    <div class="envelope" id="envelope" onclick="openLetter()">
+        <div class="envelope-flap"></div>
+        <div class="envelope-heart">💜</div>
+        <p>Open Me!</p>
+    </div>
+
+    <div class="letter" id="letter">
+
+        <h2>To My Little Fairy, Kochi 🌷</h2>
+
+        <p>My dearest little princess,</p>
+
+        <p>
+            You are beautiful, but what makes you even more
+            beautiful is your strength. You have a heart of gold,
+            a soul full of magic and a courage that makes me
+            proud every single day.
+        </p>
+
+        <p>
+            You are one of the most precious things that has
+            ever happened in my life. You are my little fairy,
+            my shining diamond and a blessing I never want to lose.
+        </p>
+
+        <p>
+            No matter how old you grow, you will always be
+            my little princess. May your twenties bring endless
+            happiness, beautiful adventures, success and all
+            the love you deserve.
+        </p>
+
+        <p>
+            Never forget how special you are. Keep shining,
+            keep smiling and keep being YOU.
+        </p>
+
+        <h3>Lots of love, forever and always! 💗</h3>
+
+    </div>
+
+    <button class="main-btn letter-next" onclick="nextSlide(4)">
+        OUR MEMORIES 📸
+    </button>
+
+</section>
+
+
+<!-- SLIDE 4: CINEMATIC PHOTO MEMORIES -->
+<section class="slide" id="slide4">
+
+    <h1 class="memory-heading">Our Little Memory Lane 💜</h1>
+
+    <p class="memory-subtitle">
+        Every picture tells a beautiful story...
+    </p>
+
+    <div class="memory-stage">
+
+        <div class="photo-card" id="memoryCard">
+
+           <img id="memoryImage"
+             src="images/p1.jpeg"
+            alt="Birthday memories">
+
+            <h3 id="memoryTitle">Little Baby 👶🏻</h3>
+
+            <p id="memoryCaption">
+                The little princess was born...
+            </p>
+
+        </div>
+
+    </div>
+
+   <p class="memory-counter" id="memoryCounter">1 / 7</p>
+
+    <button class="main-btn" id="memoryButton"
+            onclick="nextMemory()">
+        NEXT MEMORY 💗
+    </button>
+
+    <h2 class="final-message" id="memoryFinal">
+        Look at you now, my beautiful queen! 👑💜
+    </h2>
+
+    <button class="main-btn" id="togetherButton"
+    style="display:none;" onclick="nextSlide(5)">
+    OUR BOND FOREVER 💜
+</button>
+
+    <button class="main-btn" id="replayButton"
+            onclick="restartWebsite()">
+        REPLAY THE MAGIC ✨
+    </button>
+
+</section>
+
+
+
+<!-- SLIDE 5: OUR TOGETHERNESS -->
+<section class="slide" id="slide5">
+
+    <h1 class="memory-heading">Us, Forever & Always 💜</h1>
+
+    <p class="memory-subtitle">
+        Different moments, one beautiful bond...
+    </p>
+
+    <div class="together-gallery">
+
+        <div class="together-photo photo-one">
+            <img src="images/us1.jpeg" alt="Our first memory">
+        </div>
+
+        <div class="together-photo photo-two">
+            <img src="images/us2.jpeg" alt="Our second memory">
+        </div>
+
+        <div class="together-photo photo-three">
+            <img src="images/us3.jpeg" alt="Our third memory">
+        </div>
+
+    </div>
+
+    <div class="sister-note">
+        <p>
+            When the world feels too heavy<br>
+            and your heart forgets how to smile,<br>
+            come find me, my little one.<br><br>
+
+            I'll be your shelter in the storm,<br>
+            your calm when everything feels loud,<br>
+            the hand that holds yours through it all.<br><br>
+
+            No matter how far life takes us,<br>
+            no matter how difficult the road may be,<br>
+            you'll always have a home in me.<br><br>
+
+            Through every season, every tear, every dream—<br>
+            I'll be right here, cheering for you.<br>
+            Always your sister, always your safe place. 💗
+        </p>
+    </div>
+
+    <button class="main-btn" onclick="nextSlide(6)">
+        A LITTLE WISH FOR YOU ✨
+    </button>
+
+</section>
+<!-- SLIDE 6: HER BEAUTIFUL FUTURE -->
+<section class="slide" id="slide6">
+
+    <h1 class="memory-heading">To My Beautiful Girl 👑</h1>
+    <p class="memory-subtitle">
+        A new chapter, a thousand beautiful possibilities...
+    </p>
+
+    <div class="queen-photo">
+        <img src="images/kochiqueen.jpeg" alt="My beautiful sister">
+    </div>
+
+    <div class="future-note">
+        <h2>Your life is your own beautiful story 🌷</h2>
+
+        <p>
+            May your twenties be filled with courage,
+            happiness, and endless opportunities.<br><br>
+
+            May you build the career you've always dreamed of,
+            achieve every goal you once whispered to yourself,
+            and find success in everything you do.<br><br>
+
+            Never settle for less than you deserve.
+            Keep learning, keep growing, keep shining.
+            Let no fear make you question your worth.<br><br>
+
+            I hope life gives you beautiful places to explore,
+            wonderful people to meet, and countless reasons
+            to smile.<br><br>
+
+            No matter how successful or grown-up you become,
+            you'll always be my little princess.<br><br>
+
+            Here's to your dreams, your happiness,
+            and the extraordinary woman you're becoming. 💜
+        </p>
+    </div>
+
+    <h2 class="last-wish">
+        The world is waiting for your magic, Kochi! ✨
+    </h2>
+
+    <button class="main-btn" onclick="restartWebsite()">
+        REPLAY OUR MAGIC 💗
+    </button>
+
+</section>
+
+
+<script src="https://w.soundcloud.com/player/api.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

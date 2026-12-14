@@ -1,0 +1,750 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5edff;
+    overflow-x: hidden;
+}
+
+.slide {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 35px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f8f1ff, #e8d5ff, #fce9f5);
+}
+
+.slide.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.9s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* COMMON BUTTON */
+
+.main-btn {
+    background: linear-gradient(135deg, #b58ae5, #e2a9d0);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 35px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 30px;
+    box-shadow: 0 6px 20px #b58ae577;
+    transition: 0.3s;
+    letter-spacing: 1px;
+}
+
+.main-btn:hover {
+    transform: scale(1.08);
+}
+
+/* SLIDE 1 */
+
+#slide1 {
+    background: radial-gradient(circle, #fff5ff, #e6d3ff, #d9c0fa);
+}
+
+.welcome {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(35px, 6vw, 55px);
+    color: #9666c0;
+    margin-bottom: 30px;
+}
+
+.sparkles {
+    font-size: 30px;
+    animation: sparkle 2s infinite alternate;
+    margin-bottom: 15px;
+}
+
+@keyframes sparkle {
+    from {
+        transform: scale(0.9);
+        opacity: 0.6;
+    }
+    to {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+.gift-container {
+    width: 200px;
+    height: 200px;
+    position: relative;
+    cursor: pointer;
+    margin: 20px auto;
+}
+
+.gift-box {
+    position: absolute;
+    bottom: 0;
+    width: 180px;
+    height: 125px;
+    left: 10px;
+    background: linear-gradient(135deg, #b48ae5, #9363c9);
+    border: 5px solid #e9c8ff;
+    border-radius: 10px;
+    box-shadow: 0 12px 25px #8050aa55;
+}
+
+.gift-box::before {
+    content: "";
+    position: absolute;
+    height: 100%;
+    width: 25px;
+    background: #f6b8dc;
+    left: 72px;
+}
+
+.gift-box::after {
+    content: "🎀";
+    font-size: 42px;
+    position: absolute;
+    top: -30px;
+    left: 63px;
+}
+
+.gift-lid {
+    position: absolute;
+    width: 205px;
+    height: 35px;
+    background: #d3a8f2;
+    border: 4px solid #f5d7ff;
+    border-radius: 8px;
+    top: 40px;
+    left: -2px;
+    z-index: 3;
+    font-size: 0;
+    transition: 0.8s;
+}
+
+.princess {
+    position: absolute;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%) translateY(65px);
+    font-size: 80px;
+    opacity: 0;
+    z-index: 2;
+    transition: 1s ease;
+}
+
+.gift-container.open .princess {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-35px);
+}
+
+.gift-container.open .gift-lid {
+    transform: translate(45px, -80px) rotate(25deg);
+}
+
+.gift-container.open {
+    animation: boxShake 0.5s ease;
+}
+
+@keyframes boxShake {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-5deg); }
+    75% { transform: rotate(5deg); }
+}
+
+.start-text {
+    font-family: 'Great Vibes', cursive;
+    color: #8658b1;
+    font-size: clamp(25px, 5vw, 38px);
+    margin-top: 15px;
+}
+
+/* SLIDE 2 */
+
+#slide2 {
+    background: linear-gradient(135deg, #e7d5ff, #f9e5f4, #e7d5ff);
+}
+
+.celebration-content {
+    z-index: 2;
+}
+
+.small-heading {
+    color: #9a70be;
+    font-size: 18px;
+}
+
+.birthday-title {
+    color: #9867c3;
+    font-size: clamp(35px, 7vw, 65px);
+    font-weight: 700;
+    margin: 20px 0 5px;
+    text-shadow: 3px 4px 10px white;
+}
+
+.princess-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(40px, 8vw, 70px);
+    color: #cf80b7;
+}
+
+.blossom {
+    font-size: 100px;
+    margin: 20px;
+    animation: blossom 3s infinite ease-in-out;
+}
+
+@keyframes blossom {
+    0%, 100% { transform: rotate(-10deg) scale(1); }
+    50% { transform: rotate(10deg) scale(1.15); }
+}
+
+.birthday-message {
+    color: #8058a3;
+    font-size: 17px;
+}
+
+/* CONFETTI */
+
+#confetti {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.confetti-piece {
+    position: absolute;
+    top: -30px;
+    font-size: 23px;
+    animation: fall 4s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* SLIDE 3 */
+
+#slide3 {
+    background: linear-gradient(135deg, #f9efff, #e8d5ff);
+    padding: 30px 15px 50px;
+}
+
+.letter-heading {
+    color: #9569bd;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(38px, 6vw, 55px);
+    margin-bottom: 35px;
+}
+
+.envelope {
+    position: relative;
+    width: 220px;
+    height: 145px;
+    background: #c4a1e8;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px #8050aa55;
+}
+
+.envelope-heart {
+    font-size: 40px;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-left: 110px solid transparent;
+    border-right: 110px solid transparent;
+    border-top: 75px solid #aa80d4;
+    transform-origin: top;
+    transition: 0.6s;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.letter {
+    display: none;
+    background: #fffaff;
+    width: min(600px, 95%);
+    padding: 30px;
+    margin: 25px auto 0;
+    border: 2px solid #e0c3f5;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px #8050aa33;
+    text-align: left;
+    color: #74518e;
+    line-height: 1.9;
+    animation: fadeIn 1.2s ease;
+}
+
+.letter.show {
+    display: block;
+}
+
+.letter h2 {
+    text-align: center;
+    color: #a46bc6;
+    font-family: 'Great Vibes', cursive;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.letter p {
+    margin: 12px 0;
+}
+
+.letter h3 {
+    text-align: center;
+    color: #c078b0;
+    margin-top: 20px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 28px;
+}
+
+.letter-next {
+    display: none;
+}
+
+.letter-next.show {
+    display: inline-block;
+}
+
+/* SLIDE 4: PHOTO MEMORIES */
+
+#slide4 {
+    padding: 35px 20px;
+    background: linear-gradient(135deg, #f9efff, #e8d5ff, #fce9f5);
+}
+
+.memory-heading {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(38px, 6vw, 55px);
+    color: #9365bb;
+}
+
+.memory-subtitle {
+    color: #8e6aaa;
+    margin: 12px 0 15px;
+}
+
+.memory-stage {
+    width: 100%;
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+#slide4 .photo-card {
+    width: min(300px, 80vw);
+    background: white;
+    padding: 13px 13px 22px;
+    border-radius: 6px;
+    box-shadow: 0 12px 35px #8050aa44;
+}
+
+#slide4 .photo-card img {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    display: block;
+    border: 1px solid #eee;
+}
+
+#slide4 .photo-card h3 {
+    color: #9667b8;
+    font-family: 'Great Vibes', cursive;
+    font-size: 28px;
+    margin-top: 15px;
+}
+
+#slide4 .photo-card p {
+    color: #9a81ae;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.memory-counter {
+    color: #9464b9;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+.photo-enter {
+    animation: photoEnter 1s ease both;
+}
+
+@keyframes photoEnter {
+    from {
+        opacity: 0;
+        transform: scale(0.65) rotate(8deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(-2deg);
+    }
+}
+
+.photo-exit {
+    animation: photoExit 0.45s ease forwards;
+}
+
+@keyframes photoExit {
+    to {
+        opacity: 0;
+        transform: scale(0.7) rotate(-8deg);
+    }
+}
+
+.final-message {
+    color: #9464b9;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(25px, 5vw, 38px);
+    margin-top: 20px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    .photo-card {
+        width: 80%;
+    }
+
+    #slide4 .photo-card img {
+        height: 260px;
+    }
+
+    .letter {
+        padding: 20px;
+        font-size: 13px;
+    }
+
+    .slide {
+        padding: 25px 12px;
+    }
+}
+
+
+/* ============================= */
+/* SLIDE 5: OUR TOGETHERNESS */
+/* ============================= */
+
+
+/* SLIDE 5 PHOTO GALLERY */
+
+#slide5 {
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.together-gallery {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    width: 100%;
+    max-width: 850px;
+    margin: 35px auto;
+}
+
+.together-photo {
+    width: 190px;
+    height: 230px;
+    padding: 9px 9px 25px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 5px;
+    box-shadow: 0 10px 25px #8050aa44;
+    transition: transform 0.4s ease;
+}
+
+.together-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+.photo-one {
+    transform: rotate(-7deg);
+}
+
+.photo-two {
+    transform: rotate(4deg);
+}
+
+.photo-three {
+    transform: rotate(-3deg);
+}
+
+.together-photo:hover {
+    transform: translateY(-10px) rotate(0deg) scale(1.05);
+}
+
+@media (max-width: 600px) {
+    .together-gallery {
+        gap: 15px;
+    }
+
+    .together-photo {
+        width: 135px;
+        height: 175px;
+    }
+}
+
+
+/* ============================= */
+/* SLIDE 6: HER BEAUTIFUL FUTURE */
+/* ============================= */
+
+#slide6 {
+    padding: 35px 20px;
+    background: linear-gradient(135deg, #fceafa, #e9d8ff, #fff0f5);
+}
+
+.queen-photo {
+    width: min(280px, 75vw);
+    height: 340px;
+    margin: 25px auto;
+    padding: 11px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 12px 35px #8050aa44;
+    transform: rotate(-2deg);
+}
+
+.queen-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.future-note {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 25px;
+    background: #ffffffc9;
+    border: 1px solid #e7cafa;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px #9365bb22;
+}
+
+.future-note h2 {
+    color: #9869bb;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.future-note p {
+    color: #79568f;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.last-wish {
+    color: #9869bb;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    margin: 25px auto;
+}
+
+
+/* Mobile responsive design */
+
+@media (max-width: 600px) {
+    .together-gallery {
+        gap: 12px;
+    }
+
+    .together-photo {
+        width: 125px;
+        height: 165px;
+    }
+
+    .sister-note,
+    .future-note {
+        padding: 18px;
+    }
+
+    .sister-note p,
+    .future-note p {
+        font-size: 14px;
+    }
+
+    .queen-photo {
+        height: 290px;
+    }
+}
+
+
+
+/* ==================================
+   DREAMY GOLDEN FAIRY LIGHT EFFECT
+================================== */
+
+.slide {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* Background effect layer */
+.star-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+
+    background:
+        radial-gradient(ellipse at 50% 100%,
+            rgba(255, 211, 116, 0.20),
+            transparent 55%),
+        radial-gradient(ellipse at 10% 80%,
+            rgba(255, 194, 117, 0.15),
+            transparent 45%),
+        radial-gradient(ellipse at 90% 75%,
+            rgba(255, 215, 145, 0.15),
+            transparent 45%);
+}
+
+/* Keep slide content above the effect */
+.slide > :not(.star-background) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Tiny golden particles */
+.golden-star {
+    position: absolute;
+    color: #ffe6a0;
+    border-radius: 50%;
+    background: #ffe6a0;
+    box-shadow:
+        0 0 5px #fff0b5,
+        0 0 12px #ffcf66,
+        0 0 22px #ffcf66;
+    animation: goldenFloat 5s ease-in-out infinite;
+}
+
+/* Large blurred bokeh circles */
+.golden-bokeh {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255, 245, 190, 0.95) 0%,
+        rgba(255, 215, 120, 0.55) 35%,
+        rgba(255, 190, 100, 0.12) 70%,
+        transparent 100%
+    );
+    filter: blur(3px);
+    animation: bokehGlow 4s ease-in-out infinite;
+}
+
+/* Floating golden dust */
+@keyframes goldenFloat {
+    0%, 100% {
+        opacity: 0.25;
+        transform: translateY(0) scale(0.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(-18px) scale(1.4);
+    }
+}
+
+/* Soft glowing bokeh */
+@keyframes bokehGlow {
+    0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.85);
+    }
+
+    50% {
+        opacity: 0.9;
+        transform: scale(1.15);
+    }
+}
+
+
+/* SLIDE 5 - SISTER NOTE */
+
+.sister-note {
+    width: min(650px, 92%);
+    margin: 20px auto;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #e7cafa;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px #9365bb22;
+}
+
+.sister-note p {
+    color: #79568f;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* Hide Slide 4 ending elements initially */
+
+#memoryFinal,
+#replayButton {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .sister-note {
+        padding: 18px;
+    }
+
+    .sister-note p {
+        font-size: 13px;
+    }
+}
